@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart - E-Commerce Store</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+🛍 ShopKart
+</div>
+
+<div class="search-container">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Products..."
+onkeyup="searchProducts()">
+
+<i class="fas fa-search"></i>
+
+</div>
+
+<div class="cart-section">
+
+<i class="fas fa-shopping-cart"></i>
+
+<span id="cartCount">
+0
+</span>
+
+</div>
+
+</header>
+
+<!-- Categories -->
+
+<section class="categories">
+
+<button onclick="filterProducts('All')">
+All
+</button>
+
+<button onclick="filterProducts('Electronics')">
+Electronics
+</button>
+
+<button onclick="filterProducts('Accessories')">
+Accessories
+</button>
+
+<button onclick="filterProducts('Laptop')">
+Laptop
+</button>
+
+<button onclick="filterProducts('Mobile')">
+Mobile
+</button>
+
+</section>
+
+<!-- Product Grid -->
+
+<section
+class="products"
+id="productContainer">
+
+<!-- Product 1 -->
+
+<div
+class="card"
+data-category="Laptop">
+
+<div class="offer">
+40% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?1"
+alt="Laptop">
+
+<div class="product-info">
+
+<h3>
+Gaming Laptop
+</h3>
+
+<p class="price">
+₹65,000
+<span>
+₹80,000
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.5
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Gaming Laptop',
+65000
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 2 -->
+
+<div
+class="card"
+data-category="Mobile">
+
+<div class="offer">
+35% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?2"
+alt="Phone">
+
+<div class="product-info">
+
+<h3>
+Smart Phone
+</h3>
+
+<p class="price">
+₹25,000
+<span>
+₹35,000
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.3
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Smart Phone',
+25000
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 3 -->
+
+<div
+class="card"
+data-category="Accessories">
+
+<div class="offer">
+50% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?3"
+alt="Watch">
+
+<div class="product-info">
+
+<h3>
+Smart Watch
+</h3>
+
+<p class="price">
+₹8,000
+<span>
+₹12,000
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.7
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Smart Watch',
+8000
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 4 -->
+
+<div
+class="card"
+data-category="Accessories">
+
+<div class="offer">
+45% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?4"
+alt="Earbuds">
+
+<div class="product-info">
+
+<h3>
+Wireless Earbuds
+</h3>
+
+<p class="price">
+₹1,999
+<span>
+₹3,999
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.4
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Wireless Earbuds',
+1999
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 5 -->
+
+<div
+class="card"
+data-category="Electronics">
+
+<div class="offer">
+30% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?5"
+alt="Speaker">
+
+<div class="product-info">
+
+<h3>
+Bluetooth Speaker
+</h3>
+
+<p class="price">
+₹2,499
+<span>
+₹4,999
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.2
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Bluetooth Speaker',
+2499
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 6 -->
+
+<div
+class="card"
+data-category="Accessories">
+
+<div class="offer">
+55% OFF
+</div>
+
+<img
+src="https://picsum.photos/300/350?6"
+alt="Mouse">
+
+<div class="product-info">
+
+<h3>
+Gaming Mouse
+</h3>
+
+<p class="price">
+₹999
+<span>
+₹2,499
+</span>
+</p>
+
+<div class="rating">
+⭐ 4.6
+</div>
+
+<p class="delivery">
+Free Delivery
+</p>
+
+<button
+onclick="addToCart(
+'Gaming Mouse',
+999
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Cart -->
+
+<section class="cart">
+
+<h2>
+Shopping Cart
+</h2>
+
+<ul id="cartItems">
+
+</ul>
+
+<h3 id="total">
+Total: ₹0
+</h3>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
